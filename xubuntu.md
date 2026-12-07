@@ -217,6 +217,14 @@ https://www.math.union.edu/~dpvc/jsMath/download/jsMath-fonts.html
    mv ~/Downloads/*.ttf ~/.fonts/
    ```
 
+4. If not already done, add microsoft fonts:  
+   ```bash
+   sudo apt install ttf-mscorefonts-installer
+   # This will allow for: Arial, Times New Roman, Courier New, Verdana, Georgia, Tahoma and others will become available.
+   # Calibri and Aptos are not included. But compatible fonts can be installed with:
+   sudo apt install fonts-crosextra-carlito fonts-crosextra-caladea
+   ```
+
 **Some additional notes:**  
 In order to use Microsoft-owned TrueType fonts, such as Arial, Times New Roman, and Verdana, on your Linux system, you can install the **`ttf-mscorefonts-installer`** package.
 Instead of putting your manually downloaded font files into the **`~/.fonts`** folder in the home directory, you can also put them into **`/usr/share/fonts/truetype`** for system-wide availability.
