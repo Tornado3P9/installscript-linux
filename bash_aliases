@@ -22,7 +22,7 @@ alias alarmclockhelp='echo "sleep 5m && mpv sound.mp3 --no-video --start=00:00:1
 alias aliases='less ~/.bash_aliases'
 alias cl='clear;ls'
 alias ports='ss -tulpean'  # netstat -tupan
-alias lsblk-f='lsblk -o NAME,SIZE,FSTYPE,UUID,MOUNTPOINTS,MODEL'
+alias lsblk-f='lsblk -o NAME,SIZE,FSTYPE,MOUNTPOINTS,UUID,MODEL'
 
 # different time zones
 alias mytime='date "+%A %Y-%m-%d %T %Z (UTC%:z)"'
@@ -459,4 +459,42 @@ function youtube() {
 # get-from-playlist https://youtu.be/Qz9myXwR7Cc?list=PLhKnLRfabC1ZHGLdA4TBBmsyP6LVRX9w2 -> https://youtu.be/Qz9myXwR7Cc
 function getfromplaylist() {
   echo "$1" | sed 's/\?.*//'
+}
+
+calculate_duration() {
+    if [ "$#" -lt 1 ] || [ "$#" -gt 2 ]; then
+        echo "Usage: calculate_duration <start_time> [end_time]"
+        return 1
+    fi
+
+    start_time="$1"
+    end_time="${2:-$(date +%H:%M)}"
+
+    # Validate simple "HH:MM" (24-hour) format
+    if ! [[ "$start_time" =~ ^([01]?[0-9]|2[0-3]):[0-5][0-9]$ ]] || ! [[ "$end_time" =~ ^([01]?[0-9]|2[0-3]):[0-5][0-9]$ ]]; then
+        echo "Error: times must be in HH:MM (24-hour) format"
+        return 1
+    fi
+
+    # Parse to seconds since epoch for today (and tomorrow if needed)
+    sh="${start_time%:*}"; sm="${start_time#*:}"
+    eh="${end_time%:*}";   em="${end_time#*:}"
+
+    today_date="$(date +%Y-%m-%d)"
+
+    start_seconds="$(date -d "${today_date} ${sh}:${sm}" +%s 2>/dev/null)" || return 1
+    end_seconds_today="$(date -d "${today_date} ${eh}:${em}" +%s 2>/dev/null)" || return 1
+
+    # If end is earlier than start, assume next day
+    if [ "$end_seconds_today" -ge "$start_seconds" ]; then
+        end_seconds="$end_seconds_today"
+    else
+        end_seconds="$(date -d "${today_date} ${eh}:${em} +1 day" +%s 2>/dev/null)" || return 1
+    fi
+
+    duration_seconds=$(( end_seconds - start_seconds ))
+    hours=$(( duration_seconds / 3600 ))
+    minutes=$(( (duration_seconds % 3600) / 60 ))
+
+    printf "Passed time: %02d hours and %02d minutes\n" "$hours" "$minutes"
 }
