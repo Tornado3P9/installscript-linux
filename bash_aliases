@@ -379,7 +379,9 @@ function whatsmyip ()
 {
   # Internal IP Lookup.
   echo -n "Internal IP: "
-  ifconfig | grep -Eo 'inet (addr:)?([0-9]*\.){3}[0-9]*' | grep -Eo '([0-9]*\.){3}[0-9]*' | grep -v '127.0.0.1'
+  #ifconfig | grep -Eo 'inet (addr:)?([0-9]*\.){3}[0-9]*' | grep -Eo '([0-9]*\.){3}[0-9]*' | grep -v '127.0.0.1'
+  #ip -o -4 addr show up scope global | awk '{sub(/\/.*/, "", $4); print $4}'
+  ip -o -4 addr show up scope global | awk '{split($4, a, "/"); ip=a[1]; if (ip ~ /^10\./ || ip ~ /^192\.168\./ || ip ~ /^172\.(1[6-9]|2[0-9]|3[01])\./) print ip}'
 
   # External IP Lookup (ident.me, ifconfig.me)
   echo -n "External IP: "
