@@ -308,6 +308,7 @@ alias unxz='/usr/bin/unxz --keep'
 
 # Create a password-protected 7z archive
 # Usage: 7zz backup file.exe file.md5
+# Usage: 7zz png_images *.png
 7zz() {
   if (( $# < 2 )); then
     echo "Usage: 7zz ARCHIVE_NAME FILE..." >&2
