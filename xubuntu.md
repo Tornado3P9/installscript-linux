@@ -1160,6 +1160,7 @@ https://www.youtube.com/@GraphicdesignforFree/playlists
 https://omakub.org/  
 [How to use Zenity dialog boxes with examples](https://youtu.be/TQQxKXQq_t0)  
 [I installed Linux (so should you) - PewDiePie](https://youtu.be/pVI_smLgTY0)  
+[Set up and manage PGP keys - ubuntu.com](https://ubuntu.com/project/docs/contributors/setup/set-up-and-manage-pgp-keys/)  
 
 <br>
 
