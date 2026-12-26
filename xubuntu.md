@@ -529,6 +529,11 @@ Unofficial Desktop client https://github.com/IsmaelMartinez/teams-for-linux/rele
   - Ghostscript https://www.ghostscript.com/releases/gsdnld.html `sudo apt install ghostscript`
 - (most adope applications don't work well on linux, but running them via [WinBoat](https://github.com/TibixDev/winboat) might be worth a try)[^6]
 
+**Image Viewer**:  
+- [Image Viewer](https://flathub.org/en/apps/org.gnome.Loupe)
+- [Gwenview](https://flathub.org/en/apps/org.kde.gwenview)
+- [Ristretto](https://flathub.org/en/apps/org.xfce.ristretto) - already preinstalled `sudo apt install ristretto`
+
 #### Web Browser
 - Firefox https://support.mozilla.org/en-US/kb/install-firefox-linux (preinstalled as Snap, but also available as **.Deb**, Flatpak or Application Binary)
 - LibreWolf: An Open-Source Firefox Fork Without the Telemetry https://librewolf.net/
