@@ -1,8 +1,16 @@
 ﻿# Flatpak
 
-If Flathub is not enabled, you can add it with:
+For installing apps from https://flathub.org/:
+
+Also see https://flathub.org/setup/Ubuntu
+
+Setup Flatpak with:
 
 ```bash
+# Install Flatpak:
+sudo apt install flatpak
+
+# Add the Flathub repository:
 flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
 ```
 
@@ -58,3 +66,5 @@ flatpak uninstall --delete-data org.mozilla.firefox
 flatpak uninstall --unused  # Remove all unused applications
 ls -la ~/.var/app/org.mozilla.firefox
 ```
+
+If something does not work right away, try rebooting your PC.
