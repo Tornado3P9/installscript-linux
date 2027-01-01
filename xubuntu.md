@@ -139,7 +139,9 @@ kmag
 
 <br>
 
-### Configure [Flatpak](https://flathub.org/setup/Ubuntu) for installing apps from https://flathub.org/:
+### Configure Flatpak for installing apps from https://flathub.org/:
+
+Also see https://flathub.org/setup/Ubuntu and [flatpak](https://github.com/Tornado3P9/installscript-linux/blob/master/flatpak.md)
 
 ```bash
 # Install Flatpak:
