@@ -1,8 +1,6 @@
 ﻿# Flatpak
 
-For installing apps from https://flathub.org/:
-
-Also see https://flathub.org/setup/Ubuntu
+For installing apps from https://flathub.org/
 
 Setup Flatpak with:
 
@@ -13,6 +11,8 @@ sudo apt install flatpak
 # Add the Flathub repository:
 flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
 ```
+
+Also see https://flathub.org/setup/Ubuntu
 
 Manage Flatpak apps mainly with these commands:
 
